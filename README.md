@@ -261,24 +261,3 @@ button that uses the browser's built-in speech recognition: free, with words app
 3. Under **Storage**, create a free **Upstash Redis** database and connect it to the project.
 4. Redeploy, then check **Settings → Engine & AI** in the app: *AI: Connected* and *Upstash Redis*.
 
-## Tests
-
-`npm test` runs 186 unit tests in `src/lib/engine/__tests__/`:
-
-| File | Covers |
-| --- | --- |
-| `tabular.test.ts` | Seeded RNG and derived streams, same seed → identical data, exact row counts, null rates, unique columns, value types |
-| `relational.test.ts` | Parent-before-child order, zero orphan foreign keys, 1:N min/max, 1:1, N:N join tables, cycle rejection, order totals |
-| `documents.test.ts` | Invoice arithmetic, regional templates, running and closing balances, "never below 500" queries |
-| `privacy.test.ts` | Masking formats, hash consistency, Laplace noise vs ε, no original personal values in output, leak detection |
-| `quality.test.ts` | Each score formula with known inputs, N/A instead of invented numbers, drift lowers scores and raises warnings |
-| `export.test.ts` | CSV (RFC 4180, BOM, CRLF), JSON, SQL types and keys, escaping, NULL, ISO dates, byte-identical output per seed |
-| `safeguards.test.ts` | No real bank names, `TEST-` identifiers, watermark and footer on every PDF page, synthetic flags, CSV formula guard, date-range queries |
-| `gemini.test.ts` | Gemini requests and error handling (invalid key, rate limit, safety block, timeout, firewall), JSON schema, every AI route; the schema review survives slow (20 s) and slightly off-list answers |
-| `cache.test.ts` | Cache hits and misses, failures never cached, shared Redis cache, Redis outage fallback, 20-per-minute rate limit |
-| `voice.test.ts` | Urdu digit conversion, transcript joining, Urdu detection, error messages |
-| `tstr.test.ts` | TSTR targets (never IDs or personal data; outcome columns such as `churned` offered first), ≥ 85% utility on a churn dataset across seeds, R² and multi-class targets, "not reliable" for unpredictable targets, 75/25 holdout, reproducibility |
-| `latent.test.ts` | Inverse normal accuracy, category relationships learned into the profile, generated data keeps "month-to-month customers churn more", old saved profiles generate exactly as before |
-| `infer.test.ts` | Personal names detected by the word before "name" (`applicant_name`, `job_seeker_name`… are protected; `company_name`, `app_name`… are not people) |
-| `store.test.ts` | Multi-file relational uploads keep every table in memory (6+ files), oldest dropped only past the limits |
-| `rename.test.ts` | Saved history, schemas and settings carried over from the previous app name |
